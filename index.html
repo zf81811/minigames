@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>Block Escape - Sliding Puzzle Game</title>
+    <meta name="description" content="A challenging sliding block puzzle game with 120 levels. Move the red block to the exit!">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Game Header -->
+        <header class="game-header">
+            <h1>🎯 Block Escape</h1>
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">Level:</span>
+                    <span class="value" id="currentLevel">1</span>
+                    <span class="total">/120</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Moves:</span>
+                    <span class="value" id="moveCount">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Best:</span>
+                    <span class="value" id="bestMoves">-</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Board -->
+        <div class="game-board-wrapper">
+            <div class="level-objective">
+                <div class="objective-text">
+                    <span class="objective-icon">🎯</span>
+                    <span>Move the <strong class="red-text">RED BLOCK</strong> to the <strong class="exit-text">EXIT</strong> below!</span>
+                </div>
+            </div>
+            <div class="game-board" id="gameBoard">
+                <!-- Exit marker at bottom center -->
+                <div class="exit-marker">
+                    <div class="exit-arrow">⬇</div>
+                    <div class="exit-label">EXIT</div>
+                </div>
+                <!-- Blocks will be generated dynamically -->
+            </div>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="controls">
+            <button class="btn btn-primary" id="restartBtn">🔄 Restart</button>
+            <button class="btn btn-secondary" id="prevLevelBtn">⬅️ Previous</button>
+            <button class="btn btn-secondary" id="nextLevelBtn">Next ➡️</button>
+            <button class="btn btn-info" id="undoBtn">↩️ Undo</button>
+        </div>
+
+        <!-- Level Selection Buttons -->
+        <div class="level-controls">
+            <button class="btn btn-success" id="levelSelectBtn">📋 Select Level</button>
+            <button class="btn btn-warning" id="resetProgressBtn">🔄 Reset Progress</button>
+        </div>
+
+        <!-- Hint -->
+        <div class="hint">
+            <p>💡 <strong>How to Play:</strong> Slide blocks to create a path. Move the red target block to the exit at the bottom!</p>
+        </div>
+    </div>
+
+    <!-- Level Selection Modal -->
+    <div class="modal" id="levelModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Level</h2>
+                <button class="close-btn" id="closeModalBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="level-grid" id="levelGrid">
+                    <!-- Level buttons will be generated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Win Modal -->
+    <div class="modal" id="winModal">
+        <div class="modal-content win-content">
+            <div class="modal-header">
+                <h2>🎉 Level Complete!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="win-stats">
+                    <p class="stat-item">Moves: <strong id="winMoves">0</strong></p>
+                    <p class="stat-item">Best Score: <strong id="winBest">0</strong></p>
+                    <p class="stat-item" id="newRecordMsg" style="display: none; color: #ff6b6b;">🏆 New Record!</p>
+                </div>
+                <div class="win-buttons">
+                    <button class="btn btn-primary" id="nextLevelWinBtn">Next Level ➡️</button>
+                    <button class="btn btn-secondary" id="restartWinBtn">Restart</button>
+                    <button class="btn btn-info" id="selectLevelWinBtn">Select Level</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="levels.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
+
